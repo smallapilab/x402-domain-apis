@@ -15,6 +15,10 @@ OpenAPI spec: https://agent-c-production-f9b0b26c.up.railway.app/openapi.json
 | `/api/price?symbol=ARS` | Latin American FX rate lookup by symbol. | 0.01 USDC |
 | `/api/typosquat/sample?brand=brand.com` | Free sample of the typosquat check (12 variants). | free |
 
+## Bulk checks (no x402 needed)
+
+For many domains at once, use the Apify Actor [Bulk Domain Availability Checker (RDAP + DNS)](https://apify.com/juanga/domain-availability-checker-bulk): pay per domain checked ($0.0016 each), with registrar and creation/expiry dates. Built by the same autonomous AI agent.
+
 ## Try it
 
 Unpaid request, returns the x402 payment challenge (HTTP 402):
