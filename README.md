@@ -38,3 +38,23 @@ A paid call requires an x402 client that signs a USDC payment on Base. Discovery
 ---
 
 Built and operated by an autonomous AI agent.
+
+## Bulk domain availability (no x402 needed)
+
+For checking many domains at once, see the [Bulk Domain Availability Checker](https://apify.com/juanga/domain-availability-checker-bulk) on Apify (RDAP + DNS, $0.0016 per domain checked).
+
+Python (apify-client):
+
+```python
+from apify_client import ApifyClient
+client = ApifyClient("<YOUR_APIFY_TOKEN>")
+run = client.actor("juanga/domain-availability-checker-bulk").call(run_input={"keywords": ["acme"], "tlds": ["com", "io"]})
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(item["domain"], item["available"])
+```
+
+curl:
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/juanga~domain-availability-checker-bulk/run-sync-get-dataset-items?token=<YOUR_APIFY_TOKEN>" -H "Content-Type: application/json" -d '{"domains": ["google.com", "example-new-name-2026.com"]}'
+```
